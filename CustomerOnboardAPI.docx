@@ -8,28 +8,28 @@ Content-Type: application/json
 
 Request Body Parameters:
 
-| Field                      | Type      | Required | Description                                  |
-|----------------------------|-----------|----------|----------------------------------------------|
-| userName                   | string    | Yes      | Username of the customer’s main user         |
-| firstName                  | string    | Yes      | First name                                   |
-| lastName                   | string    | Yes      | Last name                                    |
-| countryCode                | string    | Yes      | Country code (e.g., +91)                     |
-| phoneNumber                | string    | Yes      | Phone number                                 |
-| email                      | string    | Yes      | Email address                                |
-| password                   | string    | Yes      | Password for the user                        |
-| customerName               | string    | Yes      | Name of the customer                         |
-| locations                  | string[]  | Yes      | List of location names                       |
-| partnerCode                | string    | Yes      | Partner code                                 |
-| customerTerminals          | string[]  | Yes      | List of customer terminal identifiers        |
-| isAffiliate                | boolean   | Yes      | Whether the customer is an affiliate         |
-| affiliateTerminals         | string[]  | Yes      | List of affiliate terminal identifiers       |
-| isVirtualTerminalRequired  | boolean   | Yes      | Whether a virtual terminal is required       |
-| terminalsToLocations       | object    | Yes      | Mapping of terminals to locations            |
-| └─ terminals               | string[]  | Yes      | List of terminal identifiers                 |
-| └─ locations               | string[]  | Yes      | List of location names                       |
-| userGroup                  | string    | Yes      | User group name                              |
-| userGroupAssets            | string[]  | Yes      | List of user group assets                    |
-| userGroupLocations         | string[]  | Yes      | List of user group locations                 |
+| Field                 | Type        | Required | Description                                     |
+|-----------------------|-------------|----------|-------------------------------------------------|
+| userName              | string      | Yes      | Username of the customer’s main user            |
+| firstName             | string      | Yes      | First name                                      |
+| lastName              | string      | Yes      | Last name                                       |
+| countryCode           | string      | Yes      | Country code (e.g., +91)                        |
+| phoneNumber           | string      | Yes      | Phone number                                    |
+| email                 | string      | Yes      | Email address                                   |
+| password              | string      | Yes      | Password for the user                           |
+| customerName          | string      | Yes      | Name of the customer                            |
+| locations             | string[]    | Yes      | List of location names                          |
+| partnerCode           | string      | Yes      | Partner code                                    |
+| customerTerminals     | string[]    | Yes      | List of customer terminal identifiers           |
+| isAffiliate           | boolean     | Yes      | Whether the customer is an affiliate            |
+| affiliateTerminals    | string[]    | Yes      | List of affiliate terminal identifiers          |
+| isVirtualTerminalRequired | boolean | Yes      | Whether a virtual terminal is required          |
+| terminalsToLocations  | object      | Yes      | Mapping of terminals to locations               |
+| terminals             | string[]    | Yes      | List of terminal identifiers                    |
+| locations             | string[]    | Yes      | List of location names                          |
+| userGroup             | string      | Yes      | User group name                                 |
+| userGroupAssets       | string[]    | Yes      | List of user group assets                       |
+| userGroupLocations    | string[]    | Yes      | List of user group locations                    |
 
 Example Request Body:
 {
@@ -71,13 +71,97 @@ curl --location 'https://api-user.dev.hyosungpay.com/v1/customer/on-board' \
 
 Example Success Response:
 {
-  "status": "success",
-  "message": "Customer onboarded successfully",
-  "customerId": "12345"
+    "userUid": "d80102ab-a60a-4728-bf64-3e2582fb8e0d",
+    "userId": "520135",
+    "userCode": "000000000OFF8WW",
+    "referenceId": "24d8d4a8-8011-70d8-8264-93e66ff5344d",
+    "email": "deeksha.g01@gmail.com",
+    "password": "DAdmin@123",
+    "phoneNumber": "+91829683683",
+    "firstName": "Deeksha",
+    "lastName": "G",
+    "groupName": "Dev.admin",
+    "customerName": "Customer-69"
 }
 
-Example Error Response:
+Example Error Responses:
+
+- Phone number already exists
 {
-  "status": "error",
-  "message": "Email already exists"
+    "message": [
+        "Phone number already exists"
+    ],
+    "statusCode": 400,
+    "errorCode": "TNTTS400",
+    "traceId": "c2a19b2a-0f60-4e05-b4ee-bbde332e9e2c"
+}
+
+- Email already exists
+{
+    "message": [
+        "Email already exists"
+    ],
+    "statusCode": 400,
+    "errorCode": "TNTTS400",
+    "traceId": "f2f1d960-fb07-4e5d-8f7c-58d7a9707a41"
+}
+
+- Request body is required
+{
+    "message": [
+        "Request body is required"
+    ],
+    "statusCode": 400,
+    "errorCode": "TNTTS400",
+    "traceId": "b8a6f6d6-15ad-4eaa-9cf5-ea5e5f2e1e50"
+}
+
+- Error while creating admin in database
+{
+    "message": [
+        "Error while creating admin in database."
+    ],
+    "statusCode": 400,
+    "errorCode": "TNTTS400",
+    "traceId": "60e3f5b8-7f71-49db-a0a3-9f7e282e3d53"
+}
+
+- Username already exists
+{
+    "message": [
+        "Username already exists"
+    ],
+    "statusCode": 400,
+    "errorCode": "TNTTS400",
+    "traceId": "af502e68-7f3c-4e48-8e6e-8d9c2f6bb8e9"
+}
+
+- Invalid password format
+{
+    "message": [
+        "Invalid password format"
+    ],
+    "statusCode": 400,
+    "errorCode": "TNTTS400",
+    "traceId": "e1e2b08d-d4c3-4f4a-b8fd-9b0b2b9a0b0d"
+}
+
+- Invalid request format
+{
+    "message": [
+        "Invalid request format"
+    ],
+    "statusCode": 400,
+    "errorCode": "TNTTS400",
+    "traceId": "b91c5d7f-5e0d-4d02-bc18-41b8fae6e4a2"
+}
+
+- An unexpected error occurred (500)
+{
+    "message": [
+        "An unexpected error occurred"
+    ],
+    "statusCode": 500,
+    "errorCode": "TNTTS500",
+    "traceId": "7c1dc5d8-8c1b-4c8b-bc1a-3a1dbc5d8c1b"
 }
