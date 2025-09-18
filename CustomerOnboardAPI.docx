@@ -1,0 +1,83 @@
+Customer On-board API Documentation
+
+Endpoint:
+POST https://api-user.dev.hyosungpay.com/v1/customer/on-board
+
+Headers:
+Content-Type: application/json
+
+Request Body Parameters:
+
+| Field                      | Type      | Required | Description                                  |
+|----------------------------|-----------|----------|----------------------------------------------|
+| userName                   | string    | Yes      | Username of the customer’s main user         |
+| firstName                  | string    | Yes      | First name                                   |
+| lastName                   | string    | Yes      | Last name                                    |
+| countryCode                | string    | Yes      | Country code (e.g., +91)                     |
+| phoneNumber                | string    | Yes      | Phone number                                 |
+| email                      | string    | Yes      | Email address                                |
+| password                   | string    | Yes      | Password for the user                        |
+| customerName               | string    | Yes      | Name of the customer                         |
+| locations                  | string[]  | Yes      | List of location names                       |
+| partnerCode                | string    | Yes      | Partner code                                 |
+| customerTerminals          | string[]  | Yes      | List of customer terminal identifiers        |
+| isAffiliate                | boolean   | Yes      | Whether the customer is an affiliate         |
+| affiliateTerminals         | string[]  | Yes      | List of affiliate terminal identifiers       |
+| isVirtualTerminalRequired  | boolean   | Yes      | Whether a virtual terminal is required       |
+| terminalsToLocations       | object    | Yes      | Mapping of terminals to locations            |
+| └─ terminals               | string[]  | Yes      | List of terminal identifiers                 |
+| └─ locations               | string[]  | Yes      | List of location names                       |
+| userGroup                  | string    | Yes      | User group name                              |
+| userGroupAssets            | string[]  | Yes      | List of user group assets                    |
+| userGroupLocations         | string[]  | Yes      | List of user group locations                 |
+
+Example Request Body:
+{
+  "userName": "Deeksha G",
+  "firstName": "Deeksha",
+  "lastName": "G",
+  "countryCode": "+91",
+  "phoneNumber": "829683683",
+  "email": "deeksha.g01@gmail.com",
+  "password": "DAdmin@123",
+  "customerName": "customer-69",
+  "locations": ["udupi", "manglore"],
+  "partnerCode": "69",
+  "customerTerminals": ["NZ-Test6"],
+  "isAffiliate": false,
+  "affiliateTerminals": ["NZ-Test6"],
+  "isVirtualTerminalRequired": true,
+  "terminalsToLocations": {
+    "terminals": ["NZ-Test6"],
+    "locations": ["udupi"]
+  },
+  "userGroup": "dev.admin",
+  "userGroupAssets": [
+    "PRTL Ticket Dashboard",
+    "PRTL Ticket Management",
+    "PRTL User Management",
+    "PRTL Transaction",
+    "PRTL Report",
+    "PRTL Settings",
+    "PTL Manager"
+  ],
+  "userGroupLocations": ["udupi", "manglore"]
+}
+
+Sample cURL Request:
+curl --location 'https://api-user.dev.hyosungpay.com/v1/customer/on-board' \
+--header 'Content-Type: application/json' \
+--data-raw '{ ... }'
+
+Example Success Response:
+{
+  "status": "success",
+  "message": "Customer onboarded successfully",
+  "customerId": "12345"
+}
+
+Example Error Response:
+{
+  "status": "error",
+  "message": "Email already exists"
+}
